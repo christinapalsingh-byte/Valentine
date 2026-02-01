@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Avi 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      opacity: 0;
+      animation: fadeIn 3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .card {
+      background: white;
+      padding: 45px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      max-width: 420px;
+      position: relative;
+    }
+
+    h1 {
+      color: #d6336c;
+      margin-bottom: 15px;
+      font-size: 32px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 28px;
+      margin: 20px 10px 0;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .yes {
+      background: #d6336c;
+      color: white;
+    }
+
+    .yes:hover {
+      background: #b82a5b;
+    }
+
+    .no {
+      background: #f1f1f1;
+      position: absolute;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Music (plays only after YES) -->
+<audio id="loveSong" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3f7f89b8c1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Avi ❤️</h1>
+
+  <p>
+    I know I’ve asked you before…<br><br>
+    but something about this moment<br>
+    made me want to ask you again.<br><br>
+    Not because I forgot the answer,<br>
+    but because choosing you<br>
+    feels worth repeating.
+    <br><br>
+    So—just because…<br>
+    will you be my Valentine? 💕
+  </p>
+
+  <button class="yes" onclick="yesClicked()">Yes 💖</button>
+  <button class="no" onmouseover="moveNo()">No 🙈</button>
+</div>
+
+<script>
+  function yesClicked() {
+    // play music
+    document.getElementById("loveSong").play();
+
+    // show final message
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        font-family:Georgia, serif;
+        background:#fff0f6;
+        text-align:center;
+        animation: fadeIn 2.5s ease forwards;">
+        
+        <h1 style="color:#d6336c;">You make my heart smile 💕</h1>
+        
+        <p style="font-size:22px; max-width:500px; line-height:1.6;">
+          Thank you for saying yes—again.<br><br>
+          I can’t wait to make<br>
+          Valentine’s Day special with you ❤️
+          <br><br>
+          Yours always,<br>
+          <strong>Your Chris</strong>
+        </p>
+      </div>`;
+  }
+
+  function moveNo() {
+    const noBtn = document.querySelector('.no');
+    noBtn.style.top = Math.random() * 75 + "vh";
+    noBtn.style.left = Math.random() * 75 + "vw";
+  }
+</script>
+
+</body>
+</html>
